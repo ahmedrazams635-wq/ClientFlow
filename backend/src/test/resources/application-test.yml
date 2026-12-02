@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:clientflow-test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        format_sql: false
+
+  flyway:
+    enabled: false
+
+clientflow:
+  cors:
+    allowed-origins: http://localhost:3000
+  security:
+    jwt:
+      # Test-only secret. Never used outside the test classpath.
+      secret: test-only-secret-key-please-do-not-use-in-production-1234567890
+      expiration-minutes: 60
